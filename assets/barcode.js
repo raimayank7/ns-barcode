@@ -285,7 +285,7 @@
       var s = sel[id] || { n: 0, price: m && (labelPrice(m)) };
       s.n = c.checked ? Math.max(1, s.n) : 0; sel[id] = s; show();
     }); });
-    $$('[data-copies]', pane).forEach(function (c) { c.addEventListener('change', function () { var id = c.getAttribute('data-copies'), s = sel[id] || {}; s.n = Math.max(0, Math.min(999, parseInt(c.value, 10) || 0)); if (s.price == null) { var m = items().filter(function (x) { return x.id === id; })[0]; s.price = m && m.rate; } sel[id] = s; show(); }); });
+    $$('[data-copies]', pane).forEach(function (c) { c.addEventListener('change', function () { var id = c.getAttribute('data-copies'), s = sel[id] || {}; s.n = Math.max(0, Math.min(999, parseInt(c.value, 10) || 0)); if (s.price == null) { var m = items().filter(function (x) { return x.id === id; })[0]; s.price = m && labelPrice(m); } sel[id] = s; show(); }); });
     $$('[data-price]', pane).forEach(function (c) { c.addEventListener('change', function () { var id = c.getAttribute('data-price'), s = sel[id] || { n: 0 }; s.price = c.value; sel[id] = s; drawPreview(); }); });
     $$('[data-rmx]', pane).forEach(function (b) { b.addEventListener('click', function () { extra.splice(+b.getAttribute('data-rmx'), 1); show(); }); });
     var ah = $('[data-add-hand]', pane); if (ah) ah.addEventListener('click', function () {
